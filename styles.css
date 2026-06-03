@@ -1,0 +1,491 @@
+﻿@import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Zen+Dots&display=swap");
+
+:root {
+  --ffPoppins: "Poppins", sans-serif;
+  --ffZenDots: "Zen Dots", cursive;
+
+  --whiteColor: #ffffff;
+  --blackColor: #111111;
+  --grayColor: #6f6f6f;
+  --lightGreenColor: rgba(126, 224, 126, 0.5);
+  --lightGreenSolid: #7ee07e;
+
+  --mainBackgroundColor: rgba(0, 0, 0, 0.05);
+  --borderColor: rgba(0, 0, 0, 0.12);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: var(--ffPoppins);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(circle at top, rgba(126, 224, 126, 0.2), transparent 38%), #f7f7f8;
+  color: var(--blackColor);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+main {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 92px 18px 140px;
+  position: relative;
+}
+
+header {
+  height: 72px;
+  padding: 10px 16px;
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  backdrop-filter: blur(20px);
+  background: rgba(255, 255, 255, 0.92);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  z-index: 20;
+}
+
+.logoContainer {
+  font-family: var(--ffZenDots);
+  font-weight: 900;
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
+  padding: 10px 14px;
+  border-radius: 16px;
+  cursor: pointer;
+}
+
+.daysCompletedCnt {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 154px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(126, 224, 126, 0.42), #f3f3f3 96%);
+  color: var(--grayColor);
+  font-size: 0.82rem;
+  box-shadow: 0 14px 30px -24px rgba(0, 0, 0, 0.18);
+}
+
+.daysCompletedCountCnt {
+  font-size: 1.4rem;
+  font-weight: 700;
+  font-family: var(--ffZenDots);
+  color: var(--blackColor);
+}
+
+.challengeTitleCnt {
+  position: relative;
+  padding: 8px 0 14px;
+}
+
+.cTitle {
+  width: 100%;
+  padding: 18px 16px;
+  border-radius: 18px;
+  text-align: center;
+  font-weight: 700;
+  border: 1px solid var(--mainBackgroundColor);
+  background: #ffffff;
+  box-shadow: 0 18px 40px -34px rgba(0, 0, 0, 0.18);
+}
+
+.titleEditBtn {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: #f24e4e;
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.titleEditBtn:hover {
+  transform: translateY(-1px);
+}
+
+.challengeDateCnt {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  padding-bottom: 16px;
+}
+
+.editInputDate {
+  flex: 1 1 200px;
+  min-width: 190px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 1px solid var(--borderColor);
+  background: #ffffff;
+  background-image: url(assets/calendar.png);
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 20px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.editInputDate:focus {
+  outline: none;
+  border-color: var(--lightGreenSolid);
+  box-shadow: 0 0 0 4px rgba(126, 224, 126, 0.12);
+}
+
+.generateDatesButton {
+  flex: 0 0 160px;
+  padding: 14px 18px;
+  border: none;
+  border-radius: 16px;
+  background: var(--lightGreenSolid);
+  color: var(--blackColor);
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.generateDatesButton:active {
+  transform: scale(0.98);
+}
+
+.generateDatesButton:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+#boxesSection {
+  padding-top: 4px;
+}
+
+.boxesContainer {
+  display: grid;
+  gap: 12px;
+}
+
+.box {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 18px;
+  border-radius: 20px;
+  background: linear-gradient(180deg, #ffffff 0%, #f6f6f6 100%);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 22px 40px -28px rgba(0, 0, 0, 0.18);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.box:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 24px 46px -28px rgba(0, 0, 0, 0.22);
+}
+
+.boxLeft {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.boxDate {
+  font-size: 0.96rem;
+  font-weight: 700;
+}
+
+.boxDay {
+  color: var(--grayColor);
+  font-size: 0.82rem;
+}
+
+.boxRight {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  min-width: 55px;
+}
+
+.dayText {
+  color: var(--grayColor);
+  font-size: 0.78rem;
+}
+
+.dayCountDisplayer {
+  font-size: 1.45rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.inputsModalSection {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.72);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.inputsModalSectionActive {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.closeModalSectionModal {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: #f24e4e;
+  color: #ffffff;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.inputsContainer {
+  width: min(420px, 100%);
+  padding: 28px 24px;
+  border-radius: 24px;
+  background: #ffffff;
+  box-shadow: 0 28px 70px -44px rgba(0, 0, 0, 0.3);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  transform: scale(0.95);
+  opacity: 0;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+  position: relative;
+}
+
+.inputsModalActive {
+  transform: scale(1);
+  opacity: 1;
+}
+
+.inputsContainer > div {
+  position: relative;
+}
+
+.inputsContainer h3 {
+  width: 100%;
+  text-align: center;
+}
+
+.inputsContainer input {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  background: #f8f9fb;
+}
+
+.inputsContainer button {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 16px;
+  background: #2b7bff;
+  color: #ffffff;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.inputsContainer button:hover {
+  transform: translateY(-1px);
+}
+
+.inputsContainer label {
+  position: absolute;
+  top: 8px;
+  left: 14px;
+  background: #ffffff;
+  padding: 0 6px;
+  font-size: 0.78rem;
+  color: var(--grayColor);
+}
+
+.clearStorageCnt {
+  margin: 24px auto 0;
+  width: min(320px, 100%);
+  padding: 16px 14px 12px;
+  background: rgba(255, 255, 255, 0.86);
+  border-radius: 24px;
+  box-shadow: 0 22px 38px -24px rgba(0, 0, 0, 0.16);
+}
+
+.clearStorage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 16px;
+  border-radius: 999px;
+  background: #f24e4e;
+  color: #ffffff;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.clearStorage:hover {
+  transform: translateY(-1px);
+}
+
+.clearStorage svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+.alertsContainer {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  min-width: 280px;
+  max-width: calc(100% - 32px);
+  padding: 14px 18px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 18px 36px -24px rgba(0, 0, 0, 0.22);
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  z-index: 30;
+  pointer-events: none;
+}
+
+.alertsContainerActive {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.alertsContainer p {
+  text-align: center;
+  color: var(--blackColor);
+  font-weight: 600;
+}
+
+.trashContainer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.trashContainerStart {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.trash-icon {
+  width: 80px;
+  height: 100px;
+  position: relative;
+}
+
+.trash-icon .bin {
+  width: 100%;
+  height: 100%;
+  background-color: #111111;
+  border-radius: 12px;
+  position: relative;
+}
+
+.trash-icon .lid {
+  position: absolute;
+  left: 0;
+  top: -8px;
+  width: 100%;
+  height: 8px;
+  background-color: #111111;
+  border-radius: 4px;
+  transform-origin: left center;
+  transition: transform 0.3s ease;
+}
+
+.lidStart {
+  transform: rotate(-120deg);
+}
+
+.lidClose {
+  transform: rotate(0deg);
+}
+
+.trash-icon .lid .handle {
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 12px;
+  height: 4px;
+  background-color: #111111;
+  border-radius: 2px;
+}
+
+@media screen and (max-width: 600px) {
+  main {
+    padding: 90px 14px 120px;
+  }
+
+  .challengeDateCnt {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .editInputDate,
+  .generateDatesButton {
+    width: 100%;
+  }
+
+  .titleEditBtn {
+    position: static;
+    margin-left: auto;
+    margin-top: 10px;
+  }
+
+  .clearStorageCnt {
+    position: static;
+    margin-top: 18px;
+  }
+
+  .alertsContainer {
+    top: 12px;
+    left: 50%;
+    right: auto;
+    bottom: auto;
+    transform: translate(-50%, 0);
+  }
+}
